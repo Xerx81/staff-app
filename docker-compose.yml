@@ -1,12 +1,23 @@
 services:
-  mongodb:
-    image: mongo:7
-    container_name: staff_app_mongo
-    ports:
-      - "27017:27017"
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
     volumes:
-      - mongo_data:/data/db
-
+      - mongo-data:/data/db
+  server:
+    build: ./server
+    restart: unless-stopped
+    depends_on: [mongo]
+    environment:
+      MONGO_URI: mongodb://mongo:27017/staff-app
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      TIMEZONE: Asia/Kolkata
+  client:
+    build: ./client
+    restart: unless-stopped
+    depends_on: [server]
+    ports:
+      - "8080:80"
 volumes:
-  mongo_data: null
-
+  mongo-data:
