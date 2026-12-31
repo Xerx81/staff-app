@@ -1,0 +1,31 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.secret
+
+# Database and exports
+*.db
+*.sqlite3
+*.db-journal
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Node
+node_modules/
+dist/
+*.log
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
